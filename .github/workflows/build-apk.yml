@@ -13,12 +13,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install npm packages
+          cache: npm
+      - name: Install pinned dependencies
         run: npm install
-      - name: Match Expo SDK package versions
-        run: npx expo install --fix
+      - name: Verify Expo dependency versions
+        run: npx expo install --check
       - name: Generate Android native project
-        run: npx expo prebuild --platform android --no-install
+        run: npx expo prebuild --platform android --clean --no-install
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
