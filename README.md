@@ -1,0 +1,1 @@
+# Urenregistratie\n\nReact Native + Expo app voor Android en iOS. Elke kalendermaand krijgt automatisch een eigen overzicht; lopende dienst en alle maanden worden samen lokaal opgeslagen in AsyncStorage.\n\n## APK\nOpen GitHub Actions en download het artifact `urenregistratie-apk` zodra de workflow groen is.\n
