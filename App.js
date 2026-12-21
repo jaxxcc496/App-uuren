@@ -14,9 +14,9 @@ const time=iso=>{const d=new Date(iso);return pad(d.getHours())+':'+pad(d.getMin
 const date=iso=>{const d=new Date(iso);return pad(d.getDate())+'-'+pad(d.getMonth()+1)};
 const duration=(a,b)=>{const mins=Math.max(0,Math.floor((new Date(b)-new Date(a))/60000));return Math.floor(mins/60)+'u '+pad(mins%60)+'m'};
 const line=e=>date(e.start)+': gewerkt van '+time(e.start)+' tot '+time(e.end)+' ('+duration(e.start,e.end)+')';
-const freshMonth=()=>({entries:[]});
-const ensureMonth=(months,key)=>months[key]?months:{...months,[key]:freshMonth()};
-const initialData=()=>({active:null,months:{[monthKey(new Date().toISOString())]:freshMonth()}});
+const freshMonth=key=>({entries:[],note:{title:'Notitie '+monthTitle(key),body:''}});
+const ensureMonth=(months,key)=>months[key]?months:{...months,[key]:freshMonth(key)};
+const initialData=()=>{const key=monthKey(new Date().toISOString());return {active:null,months:{[key]:freshMonth(key)}}};
 
 export default function App(){
  const [data,setData]=useState(null),[busy,setBusy]=useState(false);
