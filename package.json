@@ -18,6 +18,7 @@
     "react": "19.0.0",
     "react-native": "0.79.6",
     "react-native-safe-area-context": "5.4.0",
-    "expo-asset": "~11.1.7"
+    "expo-asset": "~11.1.7",
+    "expo-font": "~13.3.2"
   }
 }
