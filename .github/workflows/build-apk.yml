@@ -43,7 +43,7 @@ jobs:
                 }
                 repair(config);
                 if (changed) {
-                  fs.writeFileSync(full, JSON.stringify(config, null, 2) + '\\n');
+                  fs.writeFileSync(full, JSON.stringify(config, null, 2) + '\n');
                   console.log('Added nested publication version for ' + (pkg.name || full));
                 }
               }
