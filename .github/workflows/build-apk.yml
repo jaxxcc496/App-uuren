@@ -29,12 +29,22 @@ jobs:
               if (entry.isDirectory()) walk(full);
               else if (entry.name === 'expo-module.config.json') {
                 const config = JSON.parse(fs.readFileSync(full, 'utf8'));
-                if (config.publication && !config.publication.version) {
-                  const packageFile = path.join(path.dirname(full), 'package.json');
-                  const pkg = JSON.parse(fs.readFileSync(packageFile, 'utf8'));
-                  config.publication.version = pkg.version;
+                const packageFile = path.join(path.dirname(full), 'package.json');
+                const pkg = JSON.parse(fs.readFileSync(packageFile, 'utf8'));
+                let changed = false;
+                function repair(value) {
+                  if (!value || typeof value !== 'object') return;
+                  for (const [key, child] of Object.entries(value)) {
+                    if (key === 'publication' && child && typeof child === 'object' && !child.version) {
+                      child.version = pkg.version;
+                      changed = true;
+                    } else repair(child);
+                  }
+                }
+                repair(config);
+                if (changed) {
                   fs.writeFileSync(full, JSON.stringify(config, null, 2) + '\\n');
-                  console.log('Added publication version for ' + (pkg.name || full));
+                  console.log('Added nested publication version for ' + (pkg.name || full));
                 }
               }
             }
