@@ -17,6 +17,30 @@ jobs:
         run: npm install
       - name: Verify Expo dependency versions
         run: npx expo install --check
+      - name: Repair Expo module publication metadata
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+          function walk(dir) {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              if (entry.name === '.bin') continue;
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) walk(full);
+              else if (entry.name === 'expo-module.config.json') {
+                const config = JSON.parse(fs.readFileSync(full, 'utf8'));
+                if (config.publication && !config.publication.version) {
+                  const packageFile = path.join(path.dirname(full), 'package.json');
+                  const pkg = JSON.parse(fs.readFileSync(packageFile, 'utf8'));
+                  config.publication.version = pkg.version;
+                  fs.writeFileSync(full, JSON.stringify(config, null, 2) + '\\n');
+                  console.log('Added publication version for ' + (pkg.name || full));
+                }
+              }
+            }
+          }
+          walk('node_modules');
+          NODE
       - name: Generate Android native project
         run: npx expo prebuild --platform android --clean --no-install
       - uses: actions/setup-java@v4
