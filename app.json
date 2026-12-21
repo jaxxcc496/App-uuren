@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Urenregistratie",
+    "slug": "urenregistratie",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.jaxxcc496.urenregistratie",
+      "versionCode": 1
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.jaxxcc496.urenregistratie"
+    }
+  }
+}
