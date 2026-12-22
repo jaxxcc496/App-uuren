@@ -29,12 +29,12 @@ jobs:
         run: npm install
       - name: Generate Android project
         run: npx expo prebuild --platform android --no-install --non-interactive
-      - name: Build debug APK
+      - name: Build release APK with embedded JavaScript bundle
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleRelease
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: urenregistratie-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: urenregistratie-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
